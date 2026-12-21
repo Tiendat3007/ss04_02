@@ -22,11 +22,14 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh `list` trong `todo.js` để hiển thị thêm `(hạn <ngày>)` cho việc có trường `due`, giữ nguyên cách in việc không có hạn và dữ liệu cũ.
+Bối cảnh: App Todo chạy bằng Node 22 tại `todo.js`. Bước 1 đã hoàn thành: lệnh `add` đã hỗ trợ `--han <YYYY-MM-DD>`, kiểm tra ngày lịch thật và lưu trường `due` vào `todos.json` (việc không có `--han` thì không có khóa `due`). Dữ liệu cũ mẫu nằm ở `mau_du_lieu/todos_cu.json` và không có khóa `due`.
+Ràng buộc: Chỉ sửa `todo.js` (khu trú trong hàm `list()`). Không cài gói npm, không thêm tệp mới, không in dòng gỡ lỗi. Không sửa hành vi `add()` và `done()`, chưa thêm lệnh `due`. Việc đã xong khi `done` vẫn phải giữ nguyên trường `due`.
 Tiêu chí hoàn thành:
-- ...
+- Có việc #1 có hạn `2026-12-20` và #2 không hạn, `node todo.js list` in đúng `#1 [ ] A (hạn 2026-12-20)` và `#2 [ ] B`.
+- Sau khi `node todo.js done 1`, `node todo.js list` in `#1 [x] A (hạn 2026-12-20)` và không làm mất trường `due` trong `todos.json`.
+- Chép `mau_du_lieu/todos_cu.json` sang `todos.json` rồi chạy `node todo.js list` in đúng 3 dòng cũ `#1 [ ] Đặt phòng họp`, `#2 [x] Gửi lịch demo`, `#3 [ ] Soát lại báo cáo tuần` và thoát mã 0.
+- Khi chưa có việc nào, `node todo.js list` vẫn in `Chưa có việc nào.` và thoát mã 0.
 ```
 
 ## Bước 3
