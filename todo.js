@@ -19,7 +19,41 @@ function fail(message) {
   process.exit(1);
 }
 
+function isValidDate(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+  const [y, m, d] = str.split('-').map(Number);
+  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 function add(args) {
+  const hanIndex = args.lastIndexOf('--han');
+  if (hanIndex !== -1) {
+    const after = args.slice(hanIndex + 1);
+    if (after.length === 0) {
+      fail('Thiếu ngày hạn sau --han (định dạng YYYY-MM-DD).');
+    }
+    if (after.length > 1) {
+      fail('Tham số --han <YYYY-MM-DD> phải nằm ở cuối lệnh và chỉ nhận một ngày.');
+    }
+    const due = after[0];
+    const title = args.slice(0, hanIndex).join(' ').trim();
+    if (title === '') fail('Tên việc không được rỗng.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+      fail(`Ngày hạn không đúng định dạng YYYY-MM-DD: "${due}".`);
+    }
+    if (!isValidDate(due)) {
+      fail(`Ngày hạn không có thật trên lịch: "${due}".`);
+    }
+    const data = load();
+    const task = { id: data.nextId, title, done: false, due };
+    data.tasks.push(task);
+    data.nextId += 1;
+    save(data);
+    console.log(`Đã thêm #${task.id}: ${task.title} (hạn ${task.due})`);
+    return;
+  }
   const title = args.join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
