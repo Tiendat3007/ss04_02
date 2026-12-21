@@ -35,9 +35,13 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `due [<YYYY-MM-DD>]` vào `todo.js` để liệt kê các việc chưa xong, có hạn nhỏ hơn hoặc bằng ngày đích (mặc định là ngày hôm nay của máy).
+Bối cảnh: App Todo chạy bằng Node 22 tại `todo.js`. Bước 1 đã hoàn thành (`add ... --han <YYYY-MM-DD>`, hàm `isValidDate`, lưu trường `due`). Bước 2 đã hoàn thành (`list` hiện `(hạn <ngày>)` cho việc có `due` và giữ nguyên dữ liệu cũ). `commands` hiện có `{ add, list, done }`.
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm, không thêm tệp mới, không in dòng gỡ lỗi ngoài mẫu. Lệnh `due` chỉ đọc, không được gọi `save()` hay làm thay đổi `todos.json`. Lấy ngày hôm nay theo giờ máy (`getFullYear`, `getMonth`, `getDate`), không dùng `toISOString()`. Giữ nguyên hành vi `add`, `list`, `done` và dữ liệu cũ. Khi `<ngày>` sai định dạng hoặc không có thật phải in một dòng nêu lý do ra stderr và thoát mã 1.
 Tiêu chí hoàn thành:
-- ...
+- Có việc #1 (hạn `2026-12-18`), #2 (hạn `2026-12-20`), #4 (hạn `2026-12-18`), việc không hạn và việc đã xong, `node todo.js due 2026-12-20` in đúng thứ tự `#1 [ ] ... (hạn 2026-12-18, quá hạn)`, `#4 [ ] ... (hạn 2026-12-18, quá hạn)`, `#2 [ ] ... (hạn 2026-12-20)`.
+- `node todo.js due 2026-12-31` không in việc đã xong và không in việc không có hạn.
+- Khi không có việc nào đến hạn, `node todo.js due 2026-12-01` in `Không có việc đến hạn.` và thoát mã 0.
+- Không truyền ngày, `node todo.js due` dùng ngày hôm nay theo giờ máy và chỉ in các việc chưa xong có hạn nhỏ hơn hoặc bằng hôm nay.
+- `node todo.js due 2026-13-40` và `node todo.js due abc` đều in một dòng nêu lý do ra stderr và thoát mã 1; sau khi chạy `node todo.js due 2026-12-31`, `todos.json` không đổi.
 ```
