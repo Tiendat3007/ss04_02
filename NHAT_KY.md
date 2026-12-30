@@ -1,6 +1,6 @@
 # Nhật ký Bài tổng hợp: hạn của việc
 
-- Họ tên: Bùi Tuấn Giang
+- Họ tên: Phạm Huỳnh Tiến Đạt
 - Lớp: CNTT1
 - Ngày làm: 21/12/2026
 

@@ -1,6 +1,6 @@
 # Thiết kế: thêm "hạn của việc" cho app Todo
 
-Họ tên: Bùi Tuấn Giang
+Họ tên: Phạm Huỳnh Tiến Đạt
 Lớp: CNTT1
 
 Đọc `HOP_DONG_V2.md` trước. Điền cả bốn mục. Mục 1 và 2 viết **trước khi giao bất cứ việc gì** cho agent.

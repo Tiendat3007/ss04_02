@@ -1,6 +1,6 @@
 # Lời giao cho từng bước
 
-Họ tên: Bùi Tuấn Giang
+Họ tên: Phạm Huỳnh Tiến Đạt
 Lớp: CNTT1
 
 Mỗi bước một khung bốn phần, nhỏ hơn khung tổng ở `THIET_KE.md`. Khung bước sau phải nói rõ bước trước đã xong những gì (đó là phần Bối cảnh của nó). Tiêu chí mỗi bước 3 đến 6 gạch. Commit khung của bước **trước khi giao** (`Yêu cầu bước K`); đã commit thì không sửa khối `text` đó nữa, câu sửa gửi thêm cho agent thì ghi vào nhật ký.

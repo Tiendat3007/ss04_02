@@ -1,6 +1,6 @@
 # Tổng kết
 
-Họ tên: Bùi Tuấn Giang
+Họ tên: Phạm Huỳnh Tiến Đạt
 Lớp: CNTT1
 
 ## 1. Số liệu
